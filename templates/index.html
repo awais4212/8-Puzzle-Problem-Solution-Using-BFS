@@ -23,561 +23,221 @@
       --mono: 'Space Mono', monospace;
       --sans: 'DM Sans', sans-serif;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    /* Background grid */
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); min-height: 100vh; overflow-x: hidden; }
     body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(108,99,255,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(108,99,255,0.04) 1px, transparent 1px);
-      background-size: 40px 40px;
-      pointer-events: none;
-      z-index: 0;
+      content: ''; position: fixed; inset: 0;
+      background-image: linear-gradient(rgba(108,99,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(108,99,255,0.04) 1px, transparent 1px);
+      background-size: 40px 40px; pointer-events: none; z-index: 0;
     }
+    .glow-orb { position: fixed; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(108,99,255,0.12) 0%, transparent 70%); top: -200px; right: -200px; pointer-events: none; z-index: 0; }
+    .container { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 40px 24px; }
+    header { text-align: center; margin-bottom: 48px; animation: fadeDown 0.6s ease both; }
+    .badge { display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 2px; color: var(--accent); border: 1px solid var(--accent); padding: 4px 12px; border-radius: 2px; margin-bottom: 16px; text-transform: uppercase; }
+    h1 { font-family: var(--mono); font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; letter-spacing: -1px; line-height: 1.1; background: linear-gradient(135deg, #fff 30%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 12px; }
+    .subtitle { color: var(--text-dim); font-size: 15px; }
 
-    .glow-orb {
-      position: fixed;
-      width: 600px;
-      height: 600px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(108,99,255,0.12) 0%, transparent 70%);
-      top: -200px;
-      right: -200px;
-      pointer-events: none;
-      z-index: 0;
-    }
+    /* Mode tabs */
+    .mode-tabs { display: flex; gap: 8px; justify-content: center; margin-bottom: 36px; }
+    .mode-tab { padding: 10px 28px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text-dim); font-family: var(--mono); font-size: 12px; letter-spacing: 1px; cursor: pointer; transition: all 0.2s; text-transform: uppercase; }
+    .mode-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .mode-tab:hover:not(.active) { border-color: var(--accent); color: var(--text); }
 
-    .container {
-      position: relative;
-      z-index: 1;
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 40px 24px;
-    }
+    /* Panels */
+    .mode-panel { display: none; }
+    .mode-panel.active { display: block; }
 
-    /* Header */
-    header {
-      text-align: center;
-      margin-bottom: 56px;
-      animation: fadeDown 0.6s ease both;
-    }
+    /* Setup grid */
+    .setup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+    @media (max-width: 720px) { .setup-grid { grid-template-columns: 1fr; } }
 
-    .badge {
-      display: inline-block;
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 2px;
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      padding: 4px 12px;
-      border-radius: 2px;
-      margin-bottom: 16px;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      font-family: var(--mono);
-      font-size: clamp(2rem, 5vw, 3.5rem);
-      font-weight: 700;
-      letter-spacing: -1px;
-      line-height: 1.1;
-      background: linear-gradient(135deg, #fff 30%, var(--accent) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 12px;
-    }
-
-    .subtitle {
-      color: var(--text-dim);
-      font-size: 15px;
-      font-weight: 300;
-    }
-
-    /* Main grid */
-    .main-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      margin-bottom: 24px;
-    }
-
-    @media (max-width: 720px) {
-      .main-grid { grid-template-columns: 1fr; }
-    }
-
-    /* Cards */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 28px;
-      animation: fadeUp 0.5s ease both;
-    }
-
-    .card:nth-child(2) { animation-delay: 0.1s; }
-
-    .card-label {
-      font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: 2px;
-      color: var(--text-dim);
-      text-transform: uppercase;
-      margin-bottom: 20px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .card-label::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 28px; animation: fadeUp 0.5s ease both; }
+    .card-label { font-family: var(--mono); font-size: 10px; letter-spacing: 2px; color: var(--text-dim); text-transform: uppercase; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+    .card-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 
     /* Puzzle grid */
-    .puzzle-wrap {
-      display: flex;
-      justify-content: center;
-    }
-
-    .puzzle-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      width: 240px;
-    }
-
-    .tile {
-      width: 72px;
-      height: 72px;
-      background: var(--tile-bg);
-      border: 1px solid var(--tile-border);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--mono);
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--text);
-      cursor: pointer;
-      transition: all 0.15s ease;
-      user-select: none;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .tile:hover:not(.blank):not(.readonly) {
-      background: var(--tile-active);
-      border-color: var(--accent);
-      transform: scale(1.04);
-    }
-
-    .tile.blank {
-      background: transparent;
-      border: 1px dashed var(--border);
-      cursor: default;
-    }
-
-    .tile.selected {
-      border-color: var(--gold);
-      background: rgba(255, 209, 102, 0.1);
-    }
-
+    .puzzle-wrap { display: flex; justify-content: center; }
+    .puzzle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 228px; }
+    .tile { width: 68px; height: 68px; background: var(--tile-bg); border: 1px solid var(--tile-border); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 20px; font-weight: 700; color: var(--text); cursor: pointer; transition: all 0.15s ease; user-select: none; }
+    .tile:hover:not(.blank):not(.readonly) { background: var(--tile-active); border-color: var(--accent); transform: scale(1.04); }
+    .tile.blank { background: transparent; border: 1px dashed var(--border); cursor: default; }
+    .tile.selected { border-color: var(--gold); background: rgba(255,209,102,0.1); }
     .tile.readonly { cursor: default; }
+    .tile.goal-match { border-color: var(--success); color: var(--success); }
+    .tile.diff { border-color: var(--gold); color: var(--gold); background: rgba(255,209,102,0.08); }
 
-    .tile.goal-match {
-      border-color: var(--success);
-      color: var(--success);
-    }
-
-    /* Input number for editable tiles */
-    .tile input {
-      width: 100%;
-      height: 100%;
-      background: none;
-      border: none;
-      outline: none;
-      text-align: center;
-      font-family: var(--mono);
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    /* Controls */
-    .controls {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-top: 24px;
-    }
-
-    .btn {
-      display: block;
-      width: 100%;
-      padding: 13px;
-      border: none;
-      border-radius: 8px;
-      font-family: var(--mono);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      text-transform: uppercase;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-    }
+    /* Buttons */
+    .controls { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+    .btn { display: block; width: 100%; padding: 12px; border: none; border-radius: 8px; font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 1px; cursor: pointer; transition: all 0.2s; text-transform: uppercase; }
+    .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: #7c74ff; transform: translateY(-1px); }
-    .btn-primary:active { transform: translateY(0); }
-
-    .btn-secondary {
-      background: transparent;
-      color: var(--text-dim);
-      border: 1px solid var(--border);
-    }
+    .btn-secondary { background: transparent; color: var(--text-dim); border: 1px solid var(--border); }
     .btn-secondary:hover { border-color: var(--accent); color: var(--text); }
-
-    .btn-random {
-      background: transparent;
-      color: var(--gold);
-      border: 1px solid rgba(255,209,102,0.3);
-    }
+    .btn-random { background: transparent; color: var(--gold); border: 1px solid rgba(255,209,102,0.3); }
     .btn-random:hover { background: rgba(255,209,102,0.08); }
 
-    /* Stats row */
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 24px;
-      animation: fadeUp 0.5s 0.2s ease both;
-    }
+    /* Stats */
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px; text-align: center; }
+    .stat-val { font-family: var(--mono); font-size: 2rem; font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: 6px; }
+    .stat-label { font-size: 11px; color: var(--text-dim); letter-spacing: 1px; text-transform: uppercase; }
 
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 18px;
-      text-align: center;
-    }
-
-    .stat-val {
-      font-family: var(--mono);
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--accent);
-      line-height: 1;
-      margin-bottom: 6px;
-    }
-
-    .stat-label {
-      font-size: 11px;
-      color: var(--text-dim);
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    /* Solution panel */
-    .solution-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 28px;
-      animation: fadeUp 0.5s 0.3s ease both;
-      display: none;
-    }
-
+    /* Solution playback */
+    .solution-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 28px; display: none; }
     .solution-panel.visible { display: block; }
-
-    /* Step viewer */
-    .step-viewer {
-      display: flex;
-      align-items: flex-start;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-
-    .step-puzzle { flex-shrink: 0; }
-
+    .step-viewer { display: flex; align-items: flex-start; gap: 24px; flex-wrap: wrap; }
     .step-info { flex: 1; min-width: 200px; }
-
-    .step-counter {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--text-dim);
-      margin-bottom: 12px;
-      letter-spacing: 1px;
-    }
-
-    .move-display {
-      font-family: var(--mono);
-      font-size: 28px;
-      font-weight: 700;
-      color: var(--gold);
-      margin-bottom: 16px;
-    }
-
-    .moves-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      max-height: 150px;
-      overflow-y: auto;
-    }
-
-    .move-chip {
-      font-family: var(--mono);
-      font-size: 11px;
-      padding: 4px 10px;
-      border-radius: 4px;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      color: var(--text-dim);
-      transition: all 0.2s;
-    }
-
-    .move-chip.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    /* Playback controls */
-    .playback {
-      display: flex;
-      gap: 10px;
-      margin-top: 20px;
-      flex-wrap: wrap;
-    }
-
-    .pb-btn {
-      padding: 10px 18px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--surface2);
-      color: var(--text);
-      font-family: var(--mono);
-      font-size: 12px;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
+    .step-counter { font-family: var(--mono); font-size: 11px; color: var(--text-dim); margin-bottom: 12px; letter-spacing: 1px; }
+    .move-display { font-family: var(--mono); font-size: 28px; font-weight: 700; color: var(--gold); margin-bottom: 16px; }
+    .moves-list { display: flex; flex-wrap: wrap; gap: 6px; max-height: 120px; overflow-y: auto; }
+    .move-chip { font-family: var(--mono); font-size: 11px; padding: 4px 10px; border-radius: 4px; background: var(--surface2); border: 1px solid var(--border); color: var(--text-dim); }
+    .move-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .playback { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+    .pb-btn { padding: 9px 16px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface2); color: var(--text); font-family: var(--mono); font-size: 11px; cursor: pointer; transition: all 0.15s; }
     .pb-btn:hover { border-color: var(--accent); color: var(--accent); }
-    .pb-btn:disabled { opacity: 0.3; cursor: not-allowed; }
     .pb-btn.playing { border-color: var(--success); color: var(--success); }
+    .progress-wrap { margin-top: 14px; background: var(--surface2); border-radius: 100px; height: 4px; overflow: hidden; }
+    .progress-bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 100px; transition: width 0.3s ease; }
+    .speed-wrap { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+    .speed-wrap label { font-family: var(--mono); font-size: 11px; color: var(--text-dim); white-space: nowrap; }
+    input[type=range] { flex: 1; accent-color: var(--accent); }
 
-    /* Progress bar */
-    .progress-wrap {
-      margin-top: 16px;
-      background: var(--surface2);
-      border-radius: 100px;
-      height: 4px;
-      overflow: hidden;
-    }
+    /* ── INTERACTIVE MODE ── */
+    .interactive-layout { display: grid; grid-template-columns: 280px 1fr; gap: 24px; align-items: start; }
+    @media (max-width: 800px) { .interactive-layout { grid-template-columns: 1fr; } }
 
-    .progress-bar {
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--accent2));
-      border-radius: 100px;
-      transition: width 0.3s ease;
-    }
+    .current-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; position: sticky; top: 24px; }
 
-    /* Error / success message */
-    .message {
-      padding: 14px 18px;
-      border-radius: 8px;
-      font-family: var(--mono);
-      font-size: 13px;
-      margin-top: 16px;
-      display: none;
-    }
+    /* Path trail */
+    .path-trail { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; min-height: 32px; }
+    .trail-chip { font-family: var(--mono); font-size: 11px; padding: 4px 10px; border-radius: 4px; background: var(--surface2); border: 1px solid var(--border); color: var(--text-dim); display: flex; align-items: center; gap: 4px; }
+    .trail-chip .arrow { color: var(--accent); }
 
+    /* Choices grid */
+    .choices-header { font-family: var(--mono); font-size: 11px; letter-spacing: 2px; color: var(--text-dim); text-transform: uppercase; margin-bottom: 16px; }
+    .choices-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+
+    .choice-card { background: var(--surface); border: 2px solid var(--border); border-radius: 12px; padding: 18px; cursor: pointer; transition: all 0.2s; position: relative; }
+    .choice-card:hover:not(.visited-card) { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(108,99,255,0.2); }
+    .choice-card.goal-card { border-color: var(--success); background: rgba(6,214,160,0.05); }
+    .choice-card.goal-card:hover { box-shadow: 0 8px 24px rgba(6,214,160,0.2); }
+    .choice-card.visited-card { opacity: 0.4; cursor: not-allowed; border-style: dashed; }
+
+    .choice-move { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--gold); margin-bottom: 12px; display: flex; align-items: center; gap: 6px; justify-content: space-between; }
+    .choice-badge { font-size: 10px; padding: 2px 8px; border-radius: 4px; }
+    .badge-goal { background: rgba(6,214,160,0.2); color: var(--success); }
+    .badge-visited { background: rgba(255,255,255,0.05); color: var(--text-dim); }
+
+    .choice-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 4px; }
+    .choice-tile { width: 44px; height: 44px; background: var(--tile-bg); border: 1px solid var(--tile-border); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 14px; font-weight: 700; color: var(--text); }
+    .choice-tile.blank { background: transparent; border: 1px dashed var(--border); }
+    .choice-tile.changed { border-color: var(--gold); color: var(--gold); background: rgba(255,209,102,0.1); }
+
+    /* Solved banner */
+    .solved-banner { background: rgba(6,214,160,0.1); border: 1px solid var(--success); border-radius: 12px; padding: 24px; text-align: center; margin-bottom: 24px; display: none; }
+    .solved-banner.show { display: block; }
+    .solved-title { font-family: var(--mono); font-size: 1.5rem; color: var(--success); margin-bottom: 8px; }
+    .solved-sub { color: var(--text-dim); font-size: 14px; }
+
+    /* Message */
+    .message { padding: 12px 16px; border-radius: 8px; font-family: var(--mono); font-size: 12px; margin-top: 14px; display: none; }
     .message.show { display: block; }
     .message.error { background: rgba(255,101,132,0.1); border: 1px solid rgba(255,101,132,0.3); color: var(--accent2); }
     .message.success { background: rgba(6,214,160,0.1); border: 1px solid rgba(6,214,160,0.3); color: var(--success); }
 
-    /* Loader */
-    .loader {
-      display: none;
-      width: 20px;
-      height: 20px;
-      border: 2px solid rgba(255,255,255,0.2);
-      border-top-color: #fff;
-      border-radius: 50%;
-      animation: spin 0.7s linear infinite;
-      margin: 0 auto;
-    }
-
+    .loader { display: none; width: 18px; height: 18px; border: 2px solid rgba(255,255,255,0.2); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; margin: 0 auto; }
     .loader.show { display: block; }
 
+    /* Interactive stats bar */
+    .i-stats { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+    .i-stat { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 16px; text-align: center; }
+    .i-stat-val { font-family: var(--mono); font-size: 1.3rem; font-weight: 700; color: var(--accent); }
+    .i-stat-label { font-size: 10px; color: var(--text-dim); letter-spacing: 1px; text-transform: uppercase; }
+
     @keyframes spin { to { transform: rotate(360deg); } }
-    @keyframes fadeDown {
-      from { opacity: 0; transform: translateY(-20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes pop {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.1); }
-      100% { transform: scale(1); }
-    }
-
+    @keyframes fadeDown { from { opacity:0; transform:translateY(-20px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes pop { 0%{transform:scale(1)} 50%{transform:scale(1.08)} 100%{transform:scale(1)} }
+    @keyframes slideIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
     .tile.popping { animation: pop 0.2s ease; }
-
-    /* Speed control */
-    .speed-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .speed-wrap label {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--text-dim);
-      white-space: nowrap;
-    }
-
-    input[type=range] {
-      flex: 1;
-      accent-color: var(--accent);
-    }
-
-    .goal-grid-wrap {
-      margin-top: 24px;
-    }
+    .choice-card { animation: slideIn 0.3s ease both; }
   </style>
 </head>
 <body>
-  <div class="glow-orb"></div>
+<div class="glow-orb"></div>
+<div class="container">
 
-  <div class="container">
-    <header>
-      <div class="badge">CSC-471 · Artificial Intelligence · Spring 2026</div>
-      <h1>8-Puzzle Solver</h1>
-      <p class="subtitle">BFS-powered state-space search · finds shortest solution path</p>
-    </header>
+  <header>
+    <div class="badge">CSC-471 · Artificial Intelligence · Spring 2026</div>
+    <h1>8-Puzzle Solver</h1>
+    <p class="subtitle">BFS-powered state-space search · finds shortest solution path</p>
+  </header>
 
-    <div class="main-grid">
-      <!-- Input Card -->
+  <!-- Mode Tabs -->
+  <div class="mode-tabs">
+    <button class="mode-tab active" onclick="switchMode('auto')">⚡ Auto BFS</button>
+    <button class="mode-tab" onclick="switchMode('interactive')">🧠 Interactive BFS</button>
+  </div>
+
+  <!-- ══════════ AUTO BFS MODE ══════════ -->
+  <div class="mode-panel active" id="panel-auto">
+    <div class="setup-grid">
       <div class="card">
         <div class="card-label">Initial State</div>
-        <div class="puzzle-wrap">
-          <div class="puzzle-grid" id="input-grid"></div>
-        </div>
-
+        <div class="puzzle-wrap"><div class="puzzle-grid" id="input-grid"></div></div>
         <div class="controls">
           <button class="btn btn-primary" onclick="solve()">
             <span id="solve-label">Solve with BFS</span>
             <div class="loader" id="loader"></div>
           </button>
-          <button class="btn btn-random" onclick="randomize()">↺ Random Puzzle</button>
-          <button class="btn btn-secondary" onclick="resetPuzzle()">Reset to Default</button>
+          <button class="btn btn-random" onclick="randomize('auto')">↺ Random Puzzle</button>
+          <button class="btn btn-secondary" onclick="resetPuzzle('auto')">Reset</button>
         </div>
-
-        <div class="message" id="message"></div>
-
-        <div class="goal-grid-wrap">
+        <div class="message" id="auto-message"></div>
+        <div style="margin-top:24px;">
           <div class="card-label">Goal State</div>
-          <div class="puzzle-wrap">
-            <div class="puzzle-grid" id="goal-grid"></div>
-          </div>
+          <div class="puzzle-wrap"><div class="puzzle-grid" id="goal-grid"></div></div>
         </div>
       </div>
-
-      <!-- Info Card -->
       <div class="card">
-        <div class="card-label">How to use</div>
-        <div style="color:var(--text-dim); font-size:14px; line-height:1.8;">
-          <p style="margin-bottom:12px;">Click any tile and type a number (0–8) to set up your puzzle. <strong style="color:var(--text)">0 represents the blank.</strong></p>
-          <p style="margin-bottom:12px;">Each number must appear exactly once. Hit <strong style="color:var(--accent)">Solve with BFS</strong> to find the optimal solution.</p>
-          <p style="margin-bottom:20px;">Use ↺ for a random solvable configuration.</p>
-
-          <div style="background:var(--surface2); border-radius:8px; padding:16px; border:1px solid var(--border);">
-            <div style="font-family:var(--mono); font-size:11px; color:var(--text-dim); letter-spacing:1px; margin-bottom:12px;">ALGORITHM</div>
-            <p style="font-size:13px; color:var(--text);">Breadth-First Search (BFS) explores states level-by-level, guaranteeing the <strong style="color:var(--accent)">minimum number of moves</strong> to reach the goal.</p>
+        <div class="card-label">About</div>
+        <div style="color:var(--text-dim);font-size:14px;line-height:1.8;">
+          <p style="margin-bottom:12px;">Click any tile and type a number (0–8). <strong style="color:var(--text)">0 = blank.</strong> Hit Solve to find the optimal path.</p>
+          <div style="background:var(--surface2);border-radius:8px;padding:16px;border:1px solid var(--border);margin-bottom:12px;">
+            <div style="font-family:var(--mono);font-size:11px;color:var(--text-dim);letter-spacing:1px;margin-bottom:10px;">ALGORITHM</div>
+            <p style="font-size:13px;">BFS explores level-by-level, guaranteeing the <strong style="color:var(--accent)">minimum number of moves</strong>.</p>
           </div>
-
-          <div style="margin-top:16px; background:var(--surface2); border-radius:8px; padding:16px; border:1px solid var(--border);">
-            <div style="font-family:var(--mono); font-size:11px; color:var(--text-dim); letter-spacing:1px; margin-bottom:10px;">TEAM</div>
-            <div style="font-size:13px; line-height:2;">
-              <div>Muhammad Awais Hashmi</div>
-              <div>Habiba Arif</div>
-              <div>Momina Aamir</div>
-            </div>
+          <div style="background:var(--surface2);border-radius:8px;padding:16px;border:1px solid var(--border);">
+            <div style="font-family:var(--mono);font-size:11px;color:var(--text-dim);letter-spacing:1px;margin-bottom:10px;">TEAM</div>
+            <div style="font-size:13px;line-height:2;">Muhammad Awais Hashmi<br>Habiba Arif<br>Momina Aamir</div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Stats -->
-    <div class="stats" id="stats" style="display:none">
-      <div class="stat-card">
-        <div class="stat-val" id="stat-moves">—</div>
-        <div class="stat-label">Moves</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-val" id="stat-nodes">—</div>
-        <div class="stat-label">Nodes Explored</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-val" id="stat-depth">—</div>
-        <div class="stat-label">Solution Depth</div>
-      </div>
+    <div class="stats" id="auto-stats" style="display:none">
+      <div class="stat-card"><div class="stat-val" id="stat-moves">—</div><div class="stat-label">Moves</div></div>
+      <div class="stat-card"><div class="stat-val" id="stat-nodes">—</div><div class="stat-label">Nodes Explored</div></div>
+      <div class="stat-card"><div class="stat-val" id="stat-depth">—</div><div class="stat-label">Depth</div></div>
     </div>
 
-    <!-- Solution Panel -->
     <div class="solution-panel" id="solution-panel">
       <div class="card-label">Solution Playback</div>
-
       <div class="step-viewer">
-        <div class="step-puzzle">
-          <div class="puzzle-grid" id="playback-grid"></div>
-        </div>
-
+        <div><div class="puzzle-grid" id="playback-grid"></div></div>
         <div class="step-info">
           <div class="step-counter" id="step-counter">Step 0 / 0</div>
           <div class="move-display" id="move-display">—</div>
-
-          <div style="font-family:var(--mono); font-size:11px; color:var(--text-dim); margin-bottom:8px; letter-spacing:1px;">MOVE SEQUENCE</div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--text-dim);margin-bottom:8px;letter-spacing:1px;">MOVE SEQUENCE</div>
           <div class="moves-list" id="moves-list"></div>
-
-          <div class="progress-wrap">
-            <div class="progress-bar" id="progress-bar" style="width:0%"></div>
-          </div>
-
+          <div class="progress-wrap"><div class="progress-bar" id="progress-bar" style="width:0%"></div></div>
           <div class="playback">
-            <button class="pb-btn" onclick="stepBack()" id="btn-back">◀◀ Prev</button>
+            <button class="pb-btn" onclick="stepBack()">◀◀ Prev</button>
             <button class="pb-btn" onclick="togglePlay()" id="btn-play">▶ Play</button>
-            <button class="pb-btn" onclick="stepForward()" id="btn-fwd">Next ▶▶</button>
-            <button class="pb-btn" onclick="goToStart()" id="btn-start">|◀ Start</button>
-            <button class="pb-btn" onclick="goToEnd()" id="btn-end">End ▶|</button>
+            <button class="pb-btn" onclick="stepForward()">Next ▶▶</button>
+            <button class="pb-btn" onclick="goToStart()">|◀ Start</button>
+            <button class="pb-btn" onclick="goToEnd()">End ▶|</button>
           </div>
-
           <div class="speed-wrap">
             <label>Speed:</label>
             <input type="range" min="100" max="1000" value="500" id="speed-slider" oninput="updateSpeed()">
@@ -588,256 +248,372 @@
     </div>
   </div>
 
-  <script>
-    let currentState = [1,2,3,4,5,6,7,8,0];
-    let selectedTile = null;
-    let solutionStates = [];
-    let solutionMoves = [];
-    let currentStep = 0;
-    let playInterval = null;
-    let playSpeed = 500;
+  <!-- ══════════ INTERACTIVE BFS MODE ══════════ -->
+  <div class="mode-panel" id="panel-interactive">
 
-    const GOAL = [1,2,3,4,5,6,7,8,0];
+    <!-- Setup card (shown before start) -->
+    <div id="i-setup" class="card" style="max-width:500px;margin:0 auto 24px;">
+      <div class="card-label">Set Initial State</div>
+      <div class="puzzle-wrap" style="margin-bottom:20px;">
+        <div class="puzzle-grid" id="i-input-grid"></div>
+      </div>
+      <div class="controls">
+        <button class="btn btn-primary" onclick="startInteractive()">🧠 Start Interactive BFS</button>
+        <button class="btn btn-random" onclick="randomize('interactive')">↺ Random Puzzle</button>
+        <button class="btn btn-secondary" onclick="resetPuzzle('interactive')">Reset</button>
+      </div>
+      <div class="message" id="i-setup-message"></div>
+      <div style="margin-top:20px;padding:16px;background:var(--surface2);border-radius:8px;border:1px solid var(--border);">
+        <div style="font-family:var(--mono);font-size:11px;color:var(--text-dim);letter-spacing:1px;margin-bottom:8px;">HOW IT WORKS</div>
+        <p style="font-size:13px;color:var(--text-dim);line-height:1.7;">At each step, BFS shows you all possible next states. <strong style="color:var(--text)">You choose</strong> which state to explore next. Greyed-out states have already been visited.</p>
+      </div>
+    </div>
 
-    function renderGrid(containerId, state, editable = false, highlightGoal = false) {
-      const grid = document.getElementById(containerId);
-      grid.innerHTML = '';
-      state.forEach((val, i) => {
-        const tile = document.createElement('div');
-        tile.className = 'tile' + (val === 0 ? ' blank' : '') + (editable ? '' : ' readonly');
-        if (highlightGoal && val !== 0 && GOAL[i] === val) tile.classList.add('goal-match');
-        tile.dataset.index = i;
+    <!-- Active interactive session (shown after start) -->
+    <div id="i-session" style="display:none">
+      <div class="solved-banner" id="solved-banner">
+        <div class="solved-title">🎉 Puzzle Solved!</div>
+        <div class="solved-sub" id="solved-sub">You reached the goal state.</div>
+        <button class="btn btn-secondary" style="max-width:200px;margin:16px auto 0;" onclick="resetInteractive()">Play Again</button>
+      </div>
 
-        if (val !== 0) tile.textContent = val;
+      <div class="i-stats">
+        <div class="i-stat"><div class="i-stat-val" id="i-step">0</div><div class="i-stat-label">Steps Taken</div></div>
+        <div class="i-stat"><div class="i-stat-val" id="i-visited">1</div><div class="i-stat-label">States Visited</div></div>
+        <div class="i-stat"><div class="i-stat-val" id="i-choices">0</div><div class="i-stat-label">Choices Available</div></div>
+      </div>
 
-        if (editable && val !== 0) {
-          tile.addEventListener('click', () => selectTile(i));
-          if (selectedTile === i) tile.classList.add('selected');
+      <!-- Path trail -->
+      <div style="margin-bottom:16px;">
+        <div style="font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:2px;margin-bottom:8px;text-transform:uppercase;">Your Path</div>
+        <div class="path-trail" id="path-trail"></div>
+      </div>
+
+      <div class="interactive-layout">
+        <!-- Current state -->
+        <div class="current-panel">
+          <div class="card-label">Current State</div>
+          <div class="puzzle-wrap" style="margin-bottom:16px;">
+            <div class="puzzle-grid" id="i-current-grid"></div>
+          </div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--text-dim);text-align:center;margin-top:8px;" id="i-current-label">Initial State</div>
+          <button class="btn btn-secondary" style="margin-top:16px;font-size:11px;" onclick="resetInteractive()">↺ Restart</button>
+        </div>
+
+        <!-- Choices -->
+        <div>
+          <div class="choices-header" id="choices-header">Choose next state to explore:</div>
+          <div class="choices-grid" id="choices-grid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // ══════════════════════════════════════
+  //  SHARED STATE
+  // ══════════════════════════════════════
+  let autoState = [1,2,4,7,0,2,3,5,6]; // will be reset
+  let interactiveState = [1,2,4,7,0,2,3,5,6];
+  let selectedTileAuto = null;
+  let selectedTileInteractive = null;
+  const GOAL = [1,2,3,4,5,6,7,8,0];
+
+  // Auto BFS
+  let solutionStates = [], solutionMoves = [], currentStep = 0;
+  let playInterval = null, playSpeed = 500;
+
+  // Interactive BFS
+  let iVisited = [], iPath = [], iMoves = [], iCurrentState = [];
+
+  // ══════════════════════════════════════
+  //  MODE SWITCHING
+  // ══════════════════════════════════════
+  function switchMode(mode) {
+    document.querySelectorAll('.mode-tab').forEach((t,i) => t.classList.toggle('active', (i===0 && mode==='auto') || (i===1 && mode==='interactive')));
+    document.getElementById('panel-auto').classList.toggle('active', mode === 'auto');
+    document.getElementById('panel-interactive').classList.toggle('active', mode === 'interactive');
+  }
+
+  // ══════════════════════════════════════
+  //  PUZZLE RENDERING
+  // ══════════════════════════════════════
+  function renderGrid(containerId, state, editable=false, compareState=null, highlightGoal=false) {
+    const grid = document.getElementById(containerId);
+    if (!grid) return;
+    grid.innerHTML = '';
+    state.forEach((val, i) => {
+      const tile = document.createElement('div');
+      tile.className = 'tile' + (val === 0 ? ' blank' : '') + (editable ? '' : ' readonly');
+      if (highlightGoal && val !== 0 && GOAL[i] === val) tile.classList.add('goal-match');
+      if (compareState && compareState[i] !== state[i] && val !== 0) tile.classList.add('diff');
+      tile.dataset.index = i;
+      if (val !== 0) tile.textContent = val;
+      if (editable && val !== 0) {
+        const isAuto = containerId === 'input-grid';
+        tile.addEventListener('click', () => isAuto ? selectTile(i, 'auto') : selectTile(i, 'interactive'));
+        if ((isAuto && selectedTileAuto === i) || (!isAuto && selectedTileInteractive === i)) tile.classList.add('selected');
+      }
+      grid.appendChild(tile);
+    });
+  }
+
+  function selectTile(index, mode) {
+    if (mode === 'auto') { selectedTileAuto = index; renderGrid('input-grid', autoState, true); }
+    else { selectedTileInteractive = index; renderGrid('i-input-grid', interactiveState, true); }
+    document.addEventListener('keydown', (e) => handleKey(e, mode), { once: true });
+  }
+
+  function handleKey(e, mode) {
+    const num = parseInt(e.key);
+    if (isNaN(num) || num < 0 || num > 8) {
+      if (mode === 'auto') { selectedTileAuto = null; renderGrid('input-grid', autoState, true); }
+      else { selectedTileInteractive = null; renderGrid('i-input-grid', interactiveState, true); }
+      return;
+    }
+    if (mode === 'auto') {
+      const oldIdx = autoState.indexOf(num);
+      if (oldIdx !== -1 && oldIdx !== selectedTileAuto) autoState[oldIdx] = autoState[selectedTileAuto];
+      autoState[selectedTileAuto] = num;
+      selectedTileAuto = null;
+      renderGrid('input-grid', autoState, true);
+    } else {
+      const oldIdx = interactiveState.indexOf(num);
+      if (oldIdx !== -1 && oldIdx !== selectedTileInteractive) interactiveState[oldIdx] = interactiveState[selectedTileInteractive];
+      interactiveState[selectedTileInteractive] = num;
+      selectedTileInteractive = null;
+      renderGrid('i-input-grid', interactiveState, true);
+    }
+  }
+
+  function isSolvable(state) {
+    const tiles = state.filter(x => x !== 0);
+    let inv = 0;
+    for (let i = 0; i < tiles.length; i++)
+      for (let j = i+1; j < tiles.length; j++)
+        if (tiles[i] > tiles[j]) inv++;
+    return inv % 2 === 0;
+  }
+
+  function randomize(mode) {
+    let arr;
+    do { arr = [...Array(9).keys()].sort(() => Math.random() - 0.5); }
+    while (!isSolvable(arr) || JSON.stringify(arr) === JSON.stringify(GOAL));
+    if (mode === 'auto') { autoState = arr; selectedTileAuto = null; renderGrid('input-grid', autoState, true); hideAutoResults(); }
+    else { interactiveState = arr; selectedTileInteractive = null; renderGrid('i-input-grid', interactiveState, true); }
+  }
+
+  function resetPuzzle(mode) {
+    const def = [1,2,3,4,0,5,7,8,6];
+    if (mode === 'auto') { autoState = [...def]; selectedTileAuto = null; renderGrid('input-grid', autoState, true); hideAutoResults(); }
+    else { interactiveState = [...def]; selectedTileInteractive = null; renderGrid('i-input-grid', interactiveState, true); }
+  }
+
+  // ══════════════════════════════════════
+  //  AUTO BFS
+  // ══════════════════════════════════════
+  function hideAutoResults() {
+    document.getElementById('auto-stats').style.display = 'none';
+    document.getElementById('solution-panel').classList.remove('visible');
+    hideMessage('auto-message');
+    stopPlay();
+  }
+
+  function showMessage(id, text, type) {
+    const el = document.getElementById(id);
+    el.textContent = text; el.className = 'message show ' + type;
+  }
+  function hideMessage(id) { document.getElementById(id).className = 'message'; }
+
+  async function solve() {
+    hideMessage('auto-message'); stopPlay();
+    const label = document.getElementById('solve-label');
+    const loader = document.getElementById('loader');
+    label.style.display = 'none'; loader.classList.add('show');
+    try {
+      const res = await fetch('/solve', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ initial: autoState }) });
+      const data = await res.json();
+      if (!res.ok) { showMessage('auto-message', data.error || 'Error', 'error'); return; }
+      solutionStates = data.states_path; solutionMoves = data.moves; currentStep = 0;
+      document.getElementById('stat-moves').textContent = data.total_moves;
+      document.getElementById('stat-nodes').textContent = data.nodes_explored;
+      document.getElementById('stat-depth').textContent = data.total_moves;
+      document.getElementById('auto-stats').style.display = 'grid';
+      const ml = document.getElementById('moves-list');
+      ml.innerHTML = '';
+      solutionMoves.forEach((m,i) => { const c = document.createElement('span'); c.className='move-chip'; c.id='chip-'+i; c.textContent=m; ml.appendChild(c); });
+      document.getElementById('solution-panel').classList.add('visible');
+      renderPlayback();
+      showMessage('auto-message', `✓ Solution found in ${data.total_moves} moves!`, 'success');
+    } catch(err) { showMessage('auto-message', 'Network error. Is Flask running?', 'error'); }
+    finally { label.style.display=''; loader.classList.remove('show'); }
+  }
+
+  function renderPlayback() {
+    renderGrid('playback-grid', solutionStates[currentStep], false, null, true);
+    const total = solutionStates.length - 1;
+    document.getElementById('step-counter').textContent = `Step ${currentStep} / ${total}`;
+    document.getElementById('move-display').textContent = currentStep === 0 ? 'Initial' : solutionMoves[currentStep-1];
+    document.getElementById('progress-bar').style.width = (total===0?100:(currentStep/total)*100)+'%';
+    document.querySelectorAll('.move-chip').forEach((c,i) => c.classList.toggle('active', i===currentStep-1));
+    const ac = document.getElementById('chip-'+(currentStep-1));
+    if (ac) ac.scrollIntoView({ block:'nearest', inline:'center' });
+    document.querySelectorAll('#playback-grid .tile').forEach(t => { t.classList.remove('popping'); void t.offsetWidth; t.classList.add('popping'); });
+  }
+
+  function stepForward() { if (currentStep < solutionStates.length-1) { currentStep++; renderPlayback(); } }
+  function stepBack() { if (currentStep > 0) { currentStep--; renderPlayback(); } }
+  function goToStart() { currentStep=0; renderPlayback(); }
+  function goToEnd() { currentStep=solutionStates.length-1; renderPlayback(); }
+
+  function togglePlay() {
+    if (playInterval) { stopPlay(); return; }
+    const btn = document.getElementById('btn-play');
+    btn.textContent='⏸ Pause'; btn.classList.add('playing');
+    playInterval = setInterval(() => {
+      if (currentStep < solutionStates.length-1) { currentStep++; renderPlayback(); } else stopPlay();
+    }, playSpeed);
+  }
+
+  function stopPlay() {
+    if (playInterval) { clearInterval(playInterval); playInterval = null; }
+    const btn = document.getElementById('btn-play');
+    btn.textContent='▶ Play'; btn.classList.remove('playing');
+  }
+
+  function updateSpeed() {
+    const v = parseInt(document.getElementById('speed-slider').value);
+    playSpeed = 1100 - v;
+    document.getElementById('speed-label').textContent = (playSpeed/1000).toFixed(1)+'s';
+    if (playInterval) { stopPlay(); togglePlay(); }
+  }
+
+  // ══════════════════════════════════════
+  //  INTERACTIVE BFS
+  // ══════════════════════════════════════
+  async function startInteractive() {
+    if (new Set(interactiveState).size !== 9) { showMessage('i-setup-message','Invalid: use 0–8 each once.','error'); return; }
+    hideMessage('i-setup-message');
+    try {
+      const res = await fetch('/interactive/start', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ initial: interactiveState }) });
+      const data = await res.json();
+      if (!res.ok) { showMessage('i-setup-message', data.error || 'Error', 'error'); return; }
+      iVisited = data.visited;
+      iPath = [data.current_state];
+      iMoves = [];
+      iCurrentState = data.current_state;
+      document.getElementById('i-setup').style.display = 'none';
+      document.getElementById('i-session').style.display = 'block';
+      document.getElementById('solved-banner').classList.remove('show');
+      renderInteractiveSession(data);
+    } catch(e) { showMessage('i-setup-message','Network error.','error'); }
+  }
+
+  async function chooseState(chosenState, chosenMove, alreadyVisited) {
+    if (alreadyVisited) return;
+    try {
+      const res = await fetch('/interactive/step', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ chosen_state: chosenState, chosen_move: chosenMove, visited: iVisited, path: iPath, moves: iMoves })
+      });
+      const data = await res.json();
+      if (!res.ok) return;
+      iVisited = data.visited;
+      iPath = data.path;
+      iMoves = data.moves;
+      iCurrentState = data.current_state;
+      renderInteractiveSession(data);
+      if (data.solved) {
+        document.getElementById('solved-banner').classList.add('show');
+        document.getElementById('solved-sub').textContent = `You solved it in ${data.moves.length} moves! Visited ${data.visited.length} states.`;
+        document.getElementById('choices-grid').innerHTML = '';
+        document.getElementById('choices-header').textContent = '🎉 Goal reached!';
+      }
+    } catch(e) {}
+  }
+
+  function renderInteractiveSession(data) {
+    // Stats
+    document.getElementById('i-step').textContent = data.step;
+    document.getElementById('i-visited').textContent = data.visited.length;
+    document.getElementById('i-choices').textContent = data.next_states ? data.next_states.filter(s=>!s.already_visited).length : 0;
+
+    // Current grid
+    renderGrid('i-current-grid', data.current_state, false, null, true);
+    document.getElementById('i-current-label').textContent = data.step === 0 ? 'Initial State' : `After: ${data.moves[data.moves.length-1] || ''}`;
+
+    // Path trail
+    const trail = document.getElementById('path-trail');
+    trail.innerHTML = '';
+    data.moves.forEach((m, idx) => {
+      const chip = document.createElement('span');
+      chip.className = 'trail-chip';
+      chip.innerHTML = `<span class="arrow">→</span>${m}`;
+      trail.appendChild(chip);
+    });
+    if (data.moves.length === 0) {
+      const chip = document.createElement('span');
+      chip.className = 'trail-chip';
+      chip.textContent = 'Start';
+      trail.appendChild(chip);
+    }
+
+    // Choices
+    if (!data.solved && data.next_states) {
+      const choicesGrid = document.getElementById('choices-grid');
+      choicesGrid.innerHTML = '';
+      document.getElementById('choices-header').textContent = `Choose the next state to explore (${data.next_states.filter(s=>!s.already_visited).length} available):`;
+
+      data.next_states.forEach((ns, idx) => {
+        const card = document.createElement('div');
+        card.className = 'choice-card' + (ns.is_goal ? ' goal-card' : '') + (ns.already_visited ? ' visited-card' : '');
+        card.style.animationDelay = (idx * 0.05) + 's';
+
+        const dirArrow = { Up:'↑', Down:'↓', Left:'←', Right:'→' };
+        card.innerHTML = `
+          <div class="choice-move">
+            <span>${dirArrow[ns.move] || ''} ${ns.move}</span>
+            ${ns.is_goal ? '<span class="choice-badge badge-goal">GOAL!</span>' : ''}
+            ${ns.already_visited ? '<span class="choice-badge badge-visited">Visited</span>' : ''}
+          </div>
+          <div class="choice-grid" id="cg-${idx}"></div>
+        `;
+
+        if (!ns.already_visited) {
+          card.addEventListener('click', () => chooseState(ns.state, ns.move, ns.already_visited));
         }
 
-        grid.appendChild(tile);
+        choicesGrid.appendChild(card);
+
+        // Render mini tiles
+        const cgEl = document.getElementById('cg-'+idx);
+        ns.state.forEach((val, ti) => {
+          const t = document.createElement('div');
+          t.className = 'choice-tile' + (val===0?' blank':'') + (data.current_state[ti]!==val?' changed':'');
+          if (val !== 0) t.textContent = val;
+          cgEl.appendChild(t);
+        });
       });
     }
+  }
 
-    function selectTile(index) {
-      selectedTile = index;
-      renderGrid('input-grid', currentState, true);
-      document.addEventListener('keydown', handleKey, { once: true });
-    }
+  function resetInteractive() {
+    document.getElementById('i-setup').style.display = 'block';
+    document.getElementById('i-session').style.display = 'none';
+    document.getElementById('solved-banner').classList.remove('show');
+    renderGrid('i-input-grid', interactiveState, true);
+  }
 
-    function handleKey(e) {
-      if (selectedTile === null) return;
-      const num = parseInt(e.key);
-      if (!isNaN(num) && num >= 0 && num <= 8) {
-        const oldIdx = currentState.indexOf(num);
-        const prevVal = currentState[selectedTile];
-        if (oldIdx !== -1 && oldIdx !== selectedTile) {
-          currentState[oldIdx] = prevVal;
-        }
-        currentState[selectedTile] = num;
-        selectedTile = null;
-        renderGrid('input-grid', currentState, true);
-      } else {
-        selectedTile = null;
-        renderGrid('input-grid', currentState, true);
-      }
-    }
-
-    function randomize() {
-      let arr;
-      do {
-        arr = [...Array(9).keys()].sort(() => Math.random() - 0.5);
-      } while (!isSolvable(arr) || JSON.stringify(arr) === JSON.stringify(GOAL));
-      currentState = arr;
-      selectedTile = null;
-      renderGrid('input-grid', currentState, true);
-      hideResults();
-    }
-
-    function isSolvable(state) {
-      const tiles = state.filter(x => x !== 0);
-      let inv = 0;
-      for (let i = 0; i < tiles.length; i++)
-        for (let j = i + 1; j < tiles.length; j++)
-          if (tiles[i] > tiles[j]) inv++;
-      return inv % 2 === 0;
-    }
-
-    function resetPuzzle() {
-      currentState = [1,2,3,4,0,5,7,8,6];
-      selectedTile = null;
-      renderGrid('input-grid', currentState, true);
-      hideResults();
-    }
-
-    function hideResults() {
-      document.getElementById('stats').style.display = 'none';
-      document.getElementById('solution-panel').classList.remove('visible');
-      hideMessage();
-      stopPlay();
-    }
-
-    function showMessage(text, type) {
-      const el = document.getElementById('message');
-      el.textContent = text;
-      el.className = 'message show ' + type;
-    }
-
-    function hideMessage() {
-      document.getElementById('message').className = 'message';
-    }
-
-    async function solve() {
-      if (new Set(currentState).size !== 9 || currentState.length !== 9) {
-        showMessage('Invalid state: use each of 0–8 exactly once.', 'error');
-        return;
-      }
-
-      hideMessage();
-      stopPlay();
-
-      const label = document.getElementById('solve-label');
-      const loader = document.getElementById('loader');
-      label.style.display = 'none';
-      loader.classList.add('show');
-
-      try {
-        const res = await fetch('/solve', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ initial: currentState })
-        });
-
-        const data = await res.json();
-
-        if (!res.ok) {
-          showMessage(data.error || 'An error occurred.', 'error');
-          return;
-        }
-
-        solutionStates = data.states_path;
-        solutionMoves = data.moves;
-        currentStep = 0;
-
-        document.getElementById('stat-moves').textContent = data.total_moves;
-        document.getElementById('stat-nodes').textContent = data.nodes_explored;
-        document.getElementById('stat-depth').textContent = data.total_moves;
-        document.getElementById('stats').style.display = 'grid';
-
-        // Build move chips
-        const ml = document.getElementById('moves-list');
-        ml.innerHTML = '';
-        solutionMoves.forEach((m, i) => {
-          const chip = document.createElement('span');
-          chip.className = 'move-chip';
-          chip.id = 'chip-' + i;
-          chip.textContent = m;
-          ml.appendChild(chip);
-        });
-
-        document.getElementById('solution-panel').classList.add('visible');
-
-        renderPlayback();
-        showMessage(`✓ Solution found in ${data.total_moves} moves!`, 'success');
-
-      } catch (err) {
-        showMessage('Network error. Is Flask running?', 'error');
-      } finally {
-        label.style.display = '';
-        loader.classList.remove('show');
-      }
-    }
-
-    function renderPlayback() {
-      const state = solutionStates[currentStep];
-      renderGrid('playback-grid', state, false, true);
-
-      const total = solutionStates.length - 1;
-      document.getElementById('step-counter').textContent = `Step ${currentStep} / ${total}`;
-      document.getElementById('move-display').textContent = currentStep === 0 ? 'Initial' : solutionMoves[currentStep - 1];
-
-      const pct = total === 0 ? 100 : (currentStep / total) * 100;
-      document.getElementById('progress-bar').style.width = pct + '%';
-
-      // Highlight active chip
-      document.querySelectorAll('.move-chip').forEach((c, i) => {
-        c.classList.toggle('active', i === currentStep - 1);
-      });
-
-      // Scroll active chip into view
-      const activeChip = document.getElementById('chip-' + (currentStep - 1));
-      if (activeChip) activeChip.scrollIntoView({ block: 'nearest', inline: 'center' });
-
-      // Pop animation
-      const tiles = document.querySelectorAll('#playback-grid .tile');
-      tiles.forEach(t => { t.classList.remove('popping'); void t.offsetWidth; t.classList.add('popping'); });
-    }
-
-    function stepForward() {
-      if (currentStep < solutionStates.length - 1) {
-        currentStep++;
-        renderPlayback();
-      }
-    }
-
-    function stepBack() {
-      if (currentStep > 0) {
-        currentStep--;
-        renderPlayback();
-      }
-    }
-
-    function goToStart() {
-      currentStep = 0;
-      renderPlayback();
-    }
-
-    function goToEnd() {
-      currentStep = solutionStates.length - 1;
-      renderPlayback();
-    }
-
-    function togglePlay() {
-      if (playInterval) {
-        stopPlay();
-      } else {
-        const btn = document.getElementById('btn-play');
-        btn.textContent = '⏸ Pause';
-        btn.classList.add('playing');
-        playInterval = setInterval(() => {
-          if (currentStep < solutionStates.length - 1) {
-            currentStep++;
-            renderPlayback();
-          } else {
-            stopPlay();
-          }
-        }, playSpeed);
-      }
-    }
-
-    function stopPlay() {
-      if (playInterval) {
-        clearInterval(playInterval);
-        playInterval = null;
-      }
-      const btn = document.getElementById('btn-play');
-      btn.textContent = '▶ Play';
-      btn.classList.remove('playing');
-    }
-
-    function updateSpeed() {
-      const val = parseInt(document.getElementById('speed-slider').value);
-      playSpeed = 1100 - val;
-      document.getElementById('speed-label').textContent = (playSpeed / 1000).toFixed(1) + 's';
-      if (playInterval) {
-        stopPlay();
-        togglePlay();
-      }
-    }
-
-    // Init
-    renderGrid('input-grid', currentState, true);
-    renderGrid('goal-grid', GOAL, false);
-  </script>
+  // ══════════════════════════════════════
+  //  INIT
+  // ══════════════════════════════════════
+  autoState = [1,2,3,4,0,5,7,8,6];
+  interactiveState = [1,2,3,4,0,5,7,8,6];
+  renderGrid('input-grid', autoState, true);
+  renderGrid('goal-grid', GOAL, false);
+  renderGrid('i-input-grid', interactiveState, true);
+</script>
 </body>
 </html>
